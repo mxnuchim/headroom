@@ -28,3 +28,7 @@ Append only.
 ## 2026-12-29 19:30 WAT
 
 - **Renaming the package breaks the saved model.** The model file stores the package name, so run `headroom export` after a rename and compare estimates before and after.
+
+## 2026-12-29 19:53 WAT
+
+- **Vercel ran the project with only a root `app.py`.** It installed from `uv.lock` and deployed in 33 seconds. It asks for a passkey before a first deployment, so the owner must be present.

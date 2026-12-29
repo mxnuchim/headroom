@@ -10,11 +10,11 @@ Headroom shows maintenance planners how much life each machine has left, how sur
 ![Python 3.12](https://img.shields.io/badge/python-3.12-257de0)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-12312f)](LICENSE)
 
-[Results](results/RESULTS.md) · [Design](docs/DESIGN.md) · [Why each choice](docs/MODELLING_CHOICES.md) · [Run it](#run-it) · [Limitations](#limitations)
+[**Live demo**](https://headroom-flame.vercel.app) · [Results](results/RESULTS.md) · [Design](docs/DESIGN.md) · [Why each choice](docs/MODELLING_CHOICES.md) · [Run it](#run-it) · [Limitations](#limitations)
 
 </div>
 
-![Dashboard: fleet ranked by risk on the left, one unit's estimate, likely range and sensor trends on the right](docs/images/dashboard.png)
+[![Dashboard: fleet ranked by risk on the left, one unit's estimate, likely range and sensor trends on the right](docs/images/dashboard.png)](https://headroom-flame.vercel.app)
 
 ## The problem
 
@@ -74,6 +74,8 @@ Acting on the best guess costs more than a calendar rule. Acting on the low end 
 Before using this on a real asset I would want its failure and repair history, vibration and process data, and a trial run beside the existing maintenance plan.
 
 ## Run it
+
+Try the [live demo](https://headroom-flame.vercel.app) first, with nothing to install. It runs on simulated engine data.
 
 With Docker:
 

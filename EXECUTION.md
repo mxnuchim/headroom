@@ -20,3 +20,4 @@ Append only. Times are WAT.
 - **2026-12-29 19:24** Renamed the GitHub repository to fix a typo and updated its links. Checked Vercel's limits against the service's installed size (387 MB of 500 MB).
 - **2026-12-29 19:30** Renamed the product, package, command and container to Headroom. Rebuilt the model file; every fleet estimate and result was identical to before. New dashboard screenshot and sharing image. 65 tests passed and the container was healthy.
 - **2026-12-29 19:41** Added the Vercel entry point, settings and two tests. 67 tests passed.
+- **2026-12-29 19:53** Deployed to Vercel at https://headroom-flame.vercel.app. Health, estimates, bad requests and page files checked signed out; all 100 fleet estimates match the local service. Added the link to the README and status.

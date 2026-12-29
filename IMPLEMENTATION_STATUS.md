@@ -1,6 +1,6 @@
 # IMPLEMENTATION_STATUS.md: headroom
 
-Updated 2026-12-29 19:13 WAT.
+Updated 2026-12-29 19:53 WAT.
 
 | Stage | Status | Evidence |
 |---|---|---|
@@ -13,4 +13,4 @@ Updated 2026-12-29 19:13 WAT.
 | README, design, choices, logs | Done | `tests/test_readme.py` |
 | Tests on GitHub | Done | Tests and Docker check pass on every push |
 | Public repository | Done | https://github.com/mxnuchim/headroom |
-| Live demo | Not started, needs the owner's Render account | `render.yaml` |
+| Live demo | Done | https://headroom-flame.vercel.app |
