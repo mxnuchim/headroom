@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicta: shutdown planning board</title>
+<meta name="description" content="Which units need a place in the next shutdown, and how sure we are.">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header>
+  <p class="brand">Predicta</p>
+  <p class="notice">Demonstration only. Simulated engine data, not for real maintenance decisions.</p>
+</header>
+<main>
+  <section class="fleet" aria-labelledby="fleet-title">
+    <h1 id="fleet-title">Which units need the next shutdown?</h1>
+    <p class="lead" id="lead">Loading the fleet…</p>
+    <div class="filters" id="filters" role="group" aria-label="Show units by action"></div>
+    <div class="scale" aria-hidden="true" id="scale"></div>
+    <ol id="rows"></ol>
+  </section>
+  <section class="unit" id="unit" aria-live="polite" aria-labelledby="unit-title" tabindex="-1"></section>
+</main>
+<div id="tip" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Render blueprint for the public demo. The free plan sleeps after 15 idle minutes.
+services:
+  - type: web
+    name: predicta
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health

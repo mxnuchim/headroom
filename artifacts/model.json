@@ -1,0 +1,13 @@
+{
+  "model": "Gradient boosting",
+  "params": {
+    "leaves": 31,
+    "min_leaf": 200
+  },
+  "trained_on": "NASA C-MAPSS FD001",
+  "versions": {
+    "scikit-learn": "1.10.0",
+    "numpy": "2.6.0",
+    "joblib": "1.6.0"
+  }
+}

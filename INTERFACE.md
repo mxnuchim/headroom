@@ -1,0 +1,23 @@
+# INTERFACE.md: predicta
+
+Append only.
+
+## 2026-12-29 18:50 WAT: first dashboard
+
+- **User and job.** A maintenance planner deciding which units go into the next shutdown. The fleet list is a chart, not a table of numbers, because the question is whether a unit's likely range reaches past a date.
+- **Signature element.** One strip per unit: bar = likely range, dot = estimate, thin lines = shutdowns, dashed line = the notice a job needs. A bar left of the dashed line means book now.
+- **Layout.** Fleet left, chosen unit right and sticky. Under 1000 px, one column with the chosen unit first. Under 480 px, sensor trends stack.
+- **Type.** "Avenir Next", "Segoe UI", system-ui. Body 16 px, title 26, unit heading 24, main number 48, chart labels 12 to 13. Tabular figures in rows and tables.
+- **Colour tokens.** Light: page #eef2f1, surface #ffffff, line #d8dfdd, ink #14211f, second ink #55625f, series #257de0, brand #12312f. Dark: page #111615, surface #191f1e, line #323b39, ink #eef3f1, second ink #a3b0ad, series #338ced, brand #0b1f1d.
+- **Status.** Book now #dc3c3d triangle, plan ahead #fbb315 diamond, keep running #0aac23 circle. Always shape plus words, never colour alone. Blue is only for data.
+- **Spacing and shape.** 8 px steps, 24 px panels, 10 px panel corners, 6 px controls, touch targets 44 px.
+- **Charts.** 2 px lines, 5 px dots with a 2 px surface ring, 1 px solid grid, 1.5 px dashed reference lines with their number. Pointer readout on every chart; estimates also available as a table.
+- **Motion.** None.
+- **Words.** "Cycles left", "likely range", "notice needed", "readings behind this estimate". Never model names, "RUL", "prediction interval" or "confidence". A test enforces this.
+- **Report charts.** Blue #257de0 first, orange #f47230 second, near-black for truth, title states the content, white background.
+- **Command line.** `predicta <step>`, steps numbered in `--help` in the order to run them.
+
+## 2026-12-29 19:05 WAT: images for sharing
+
+- **README screenshot.** Light mode, 1360 x 940 at double scale, unit 34 selected.
+- **Social image.** 1280 x 640, brand #12312f, headline 56 px, the dashboard running off the right edge.

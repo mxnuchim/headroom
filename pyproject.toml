@@ -1,0 +1,45 @@
+[project]
+name = "predicta"
+version = "0.1.0"
+description = "Remaining useful life for rotating equipment, with a planner's dashboard"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+keywords = ["predictive-maintenance", "remaining-useful-life", "asset-integrity", "c-mapss"]
+urls = { Repository = "https://github.com/mxnuchim/predicta-remainng-useful-life-predictor" }
+dependencies = ["numpy", "pandas", "scikit-learn", "joblib", "fastapi", "uvicorn"]
+
+[dependency-groups]
+dev = ["pytest", "httpx", "ruff"]
+train = ["torch", "matplotlib"]
+
+[project.scripts]
+predicta = "predicta.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/predicta"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+ignore = ["E731", "B023", "RUF007"]
