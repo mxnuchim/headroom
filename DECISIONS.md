@@ -69,3 +69,7 @@ First result under D-024: an alarm was active before all four failures, but it w
 ## 2026-12-29 19:30 WAT: product name
 
 - **D-033 The product is called Headroom.** It names what the planner wants to know: how much life is left before they must act. "Predicta" was generic and close to an existing company, Predicta4. A quick web search found no maintenance product called Headroom; no trademark or domain check was made. Earlier log entries keep the old name.
+
+## 2026-12-29 19:41 WAT: hosting
+
+- **D-034 Vercel hosts the demo.** Chosen by the owner. It runs FastAPI without Docker, through a small `app.py` at the root. In a clean Linux container with one processor it was ready 2.1 seconds after a cold start, and the installed size was 387 MB of the 500 MB limit. The Render file stays as a fallback.

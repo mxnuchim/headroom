@@ -1,0 +1,10 @@
+.git
+.venv
+.github
+.claude
+data/raw
+data/interim
+publishing
+tests
+docs/images
+results
