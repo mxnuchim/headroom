@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = "MIT"
 keywords = ["predictive-maintenance", "remaining-useful-life", "asset-integrity", "c-mapss"]
-urls = { Repository = "https://github.com/mxnuchim/predicta-remainng-useful-life-predictor" }
+urls = { Repository = "https://github.com/mxnuchim/predicta-remaining-useful-life-predictor" }
 dependencies = ["numpy", "pandas", "scikit-learn", "joblib", "fastapi", "uvicorn"]
 
 [dependency-groups]

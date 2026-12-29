@@ -61,3 +61,7 @@ First result under D-024: an alarm was active before all four failures, but it w
 
 - **D-030 Render for the live demo.** It runs a Docker container on a free plan. Hugging Face now charges for Docker Spaces. The cost is a wait of about a minute after idle time.
 - **D-031 README numbers are tested.** `tests/test_readme.py` fails if a result table and `results/metrics.json` disagree.
+
+## 2026-12-29 19:24 WAT: hosting comparison corrected
+
+- **D-032 Vercel is also an option; host not final.** D-030 left Vercel out. Its documentation says it runs FastAPI directly, without Docker, up to 500 MB for Python. The service measures 387 MB installed on Linux, so it should fit. Not tried yet. The owner chooses between Vercel and Render.

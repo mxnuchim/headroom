@@ -17,3 +17,4 @@ Append only. Times are WAT.
 - **2026-12-29 19:05** Refitted linear regression, gradient boosting (all five groups) and the LSTM (one group, one seed) on FD001 from scratch. Predictions were identical to the stored ones.
 - **2026-12-29 19:13** Owner created the public GitHub repository. Added a README header, badges, flow diagram, test chart and document table, then made the first commit and push.
 - **2026-12-29 19:16** Tests and the Docker check passed on GitHub. Set the repository description and topics. Replaced the flow diagram with an image.
+- **2026-12-29 19:24** Renamed the GitHub repository to fix a typo and updated its links. Checked Vercel's limits against the service's installed size (387 MB of 500 MB).

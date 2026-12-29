@@ -6,7 +6,7 @@
 
 Predicta estimates how long a machine has left before it fails, says how wrong that could be,<br>and tells a maintenance planner which units to book.
 
-[![tests](https://github.com/mxnuchim/predicta-remainng-useful-life-predictor/actions/workflows/tests.yml/badge.svg)](https://github.com/mxnuchim/predicta-remainng-useful-life-predictor/actions/workflows/tests.yml)
+[![tests](https://github.com/mxnuchim/predicta-remaining-useful-life-predictor/actions/workflows/tests.yml/badge.svg)](https://github.com/mxnuchim/predicta-remaining-useful-life-predictor/actions/workflows/tests.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-257de0)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-12312f)](LICENSE)
 
