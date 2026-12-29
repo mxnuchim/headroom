@@ -20,3 +20,7 @@ Append only.
 - **Use `uv run python` in this project.** Plain `python3` fails because pyenv has no 3.12.
 - **Hugging Face Docker Spaces now need a paid plan.** Render still runs Docker free, with a sleep after 15 idle minutes.
 - **Headless Chrome follows the Mac's dark mode.** Add `--blink-settings=preferredColorScheme=1` for a light screenshot.
+
+## 2026-12-29 19:16 WAT
+
+- **GitHub puts zoom buttons over the bottom right of Mermaid diagrams.** They hid the last box, so the README uses an SVG instead.

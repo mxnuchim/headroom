@@ -28,15 +28,7 @@ I used NASA's C-MAPSS data, simulated turbofan engines run to failure, as a publ
 - **Simple models first.** Each complex model had to beat a calendar rule and a linear regression.
 - **A range with every estimate.** The booking rule acts on the low end of that range.
 
-```mermaid
-flowchart LR
-    A[Sensor readings] --> B[Level, trend and spread<br>over 30 cycles]
-    B --> C[Estimate of<br>cycles left]
-    C --> D[Likely range]
-    D --> E{Low end covers notice<br>and shutdown wait?}
-    E -- No --> F[Book now]
-    E -- Yes --> G[Plan ahead or<br>keep running]
-```
+![How it works: readings, estimate, likely range, then book now or keep running](docs/images/flow.svg)
 
 ## Results
 

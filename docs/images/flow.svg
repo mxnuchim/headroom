@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 210" font-family="Avenir Next, Segoe UI, system-ui, sans-serif" role="img" aria-label="Sensor readings become a 30-cycle level, trend and spread, then an estimate, then a likely range. If the low end is within the notice needed, book now; otherwise plan ahead or keep running.">
+<rect width="1000" height="210" rx="10" fill="#eef2f1"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#55625f"/></marker></defs>
+<rect x="24" y="70" width="120" height="70" rx="6" fill="#ffffff" stroke="#d8dfdd"/>
+<text x="84.0" y="100.0" text-anchor="middle" font-size="15" font-weight="400" fill="#14211f">Sensor</text>
+<text x="84.0" y="120.0" text-anchor="middle" font-size="15" font-weight="400" fill="#14211f">readings</text>
+<rect x="176" y="70" width="150" height="70" rx="6" fill="#ffffff" stroke="#d8dfdd"/>
+<text x="251.0" y="100.0" text-anchor="middle" font-size="15" font-weight="400" fill="#14211f">Level, trend, spread</text>
+<text x="251.0" y="120.0" text-anchor="middle" font-size="15" font-weight="400" fill="#14211f">over 30 cycles</text>
+<rect x="358" y="70" width="120" height="70" rx="6" fill="#ffffff" stroke="#d8dfdd"/>
+<text x="418.0" y="100.0" text-anchor="middle" font-size="15" font-weight="400" fill="#14211f">Estimated</text>
+<text x="418.0" y="120.0" text-anchor="middle" font-size="15" font-weight="400" fill="#14211f">cycles left</text>
+<rect x="510" y="70" width="110" height="70" rx="6" fill="#d3e5f9" stroke="#d8dfdd"/>
+<text x="565.0" y="100.0" text-anchor="middle" font-size="15" font-weight="600" fill="#14211f">Likely</text>
+<text x="565.0" y="120.0" text-anchor="middle" font-size="15" font-weight="600" fill="#14211f">range</text>
+<path d="M144 105H174" fill="none" stroke="#55625f" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M326 105H356" fill="none" stroke="#55625f" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M478 105H508" fill="none" stroke="#55625f" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="800" y="38" width="176" height="50" rx="6" fill="#12312f" stroke="#d8dfdd"/>
+<text x="888.0" y="68.0" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Book now</text>
+<rect x="800" y="122" width="176" height="50" rx="6" fill="#ffffff" stroke="#d8dfdd"/>
+<text x="888.0" y="142.0" text-anchor="middle" font-size="15" font-weight="400" fill="#14211f">Plan ahead</text>
+<text x="888.0" y="162.0" text-anchor="middle" font-size="15" font-weight="400" fill="#14211f">or keep running</text>
+<path d="M620 105H640V63H798" fill="none" stroke="#55625f" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M620 105H640V147H798" fill="none" stroke="#55625f" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="652" y="54" font-size="14" fill="#55625f">Low end too close</text>
+<text x="652" y="138" font-size="14" fill="#55625f">Low end far enough</text>
+</svg>

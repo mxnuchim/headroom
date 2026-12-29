@@ -11,6 +11,6 @@ Updated 2026-12-29 19:13 WAT.
 | Service, dashboard, Docker | Done | `tests/test_api.py`, container checked locally |
 | Real compressor stage | Done, weak result reported | `results/compressor.json` |
 | README, design, choices, logs | Done | `tests/test_readme.py` |
-| Tests on GitHub | Written, not yet run there | `.github/workflows/tests.yml` |
+| Tests on GitHub | Done | Tests and Docker check pass on every push |
 | Public repository | Done | https://github.com/mxnuchim/predicta-remainng-useful-life-predictor |
 | Live demo | Not started, needs the owner's Render account | `render.yaml` |

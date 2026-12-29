@@ -21,3 +21,7 @@ Append only.
 
 - **README screenshot.** Light mode, 1360 x 940 at double scale, unit 34 selected.
 - **Social image.** 1280 x 640, brand #12312f, headline 56 px, the dashboard running off the right edge.
+
+## 2026-12-29 19:16 WAT: README flow diagram
+
+- **File.** `docs/images/flow.svg`, 1000 x 210, page colour background so it reads on light and dark GitHub. Likely range in light blue, "Book now" in brand green.
