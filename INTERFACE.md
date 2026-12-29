@@ -1,4 +1,4 @@
-# INTERFACE.md: predicta
+# INTERFACE.md: Headroom (formerly Predicta)
 
 Append only.
 
@@ -25,3 +25,9 @@ Append only.
 ## 2026-12-29 19:16 WAT: README flow diagram
 
 - **File.** `docs/images/flow.svg`, 1000 x 210, page colour background so it reads on light and dark GitHub. Likely range in light blue, "Book now" in brand green.
+
+## 2026-12-29 19:30 WAT: Headroom
+
+- **Name.** "Headroom", capital H, no logo mark. Command line is `headroom <step>`.
+- **Tagline.** "Know how long you've got before the next shutdown." The sharing image shortens it to "Know how long you've got."
+- **Unchanged.** Colours, type, layout and the wording rules above.

@@ -1,12 +1,12 @@
 [project]
-name = "predicta"
+name = "headroom"
 version = "0.1.0"
-description = "Remaining useful life for rotating equipment, with a planner's dashboard"
+description = "Shows maintenance planners how much life each machine has left and which units to book"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = "MIT"
 keywords = ["predictive-maintenance", "remaining-useful-life", "asset-integrity", "c-mapss"]
-urls = { Repository = "https://github.com/mxnuchim/predicta-remaining-useful-life-predictor" }
+urls = { Repository = "https://github.com/mxnuchim/headroom" }
 dependencies = ["numpy", "pandas", "scikit-learn", "joblib", "fastapi", "uvicorn"]
 
 [dependency-groups]
@@ -14,14 +14,14 @@ dev = ["pytest", "httpx", "ruff"]
 train = ["torch", "matplotlib"]
 
 [project.scripts]
-predicta = "predicta.cli:main"
+headroom = "headroom.cli:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/predicta"]
+packages = ["src/headroom"]
 
 [tool.uv]
 default-groups = ["dev"]

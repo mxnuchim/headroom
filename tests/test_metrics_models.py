@@ -1,11 +1,11 @@
 import numpy as np
 import pytest
 
-from predicta import policy
-from predicta.intervals import Ranges
-from predicta.metrics import cmapss_score, rmse, summary, unit_scores
-from predicta.models import MeanLife, boosting, ridge
-from predicta.split import unit_folds
+from headroom import policy
+from headroom.intervals import Ranges
+from headroom.metrics import cmapss_score, rmse, summary, unit_scores
+from headroom.models import MeanLife, boosting, ridge
+from headroom.split import unit_folds
 
 
 def test_score_matches_hand_calculation():
@@ -45,7 +45,7 @@ def test_a_two_cycle_history_still_gets_a_prediction(engines):
 
 def test_lstm_ignores_padding_and_handles_short_histories(engines):
     torch = pytest.importorskip("torch")
-    from predicta.lstm import LstmModel, windows
+    from headroom.lstm import LstmModel, windows
 
     z, unit = np.arange(1, 9, dtype=float)[:, None], np.array([1, 1, 1, 1, 1, 2, 2, 2])
     x, n = windows(z, unit, np.array([4, 5, 7]), size=4)

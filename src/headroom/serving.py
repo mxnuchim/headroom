@@ -8,8 +8,8 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from predicta import CAP, WINDOW, policy
-from predicta.data import SENSORS, SETTINGS
+from headroom import CAP, WINDOW, policy
+from headroom.data import SENSORS, SETTINGS
 
 ARTIFACTS = Path(__file__).parents[2] / "artifacts"
 PINNED = ("scikit-learn", "numpy", "joblib")
@@ -49,7 +49,7 @@ class Service:
         path = Path(folder) / "model.joblib"
         meta_path = Path(folder) / "model.json"
         if not path.exists() or not meta_path.exists():
-            raise ArtifactError(f"No saved model in {folder}. Run: predicta export")
+            raise ArtifactError(f"No saved model in {folder}. Run: headroom export")
         self.meta = json.loads(meta_path.read_text())
         wrong = {p: v for p, v in self.meta["versions"].items() if version(p) != v}
         if wrong:  # checked before loading, because loading is what fails
@@ -97,7 +97,7 @@ class Service:
 
     def _from_scaled(self, z: np.ndarray, cycle: np.ndarray) -> np.ndarray:
         """Estimate at the last cycle for a stack of already-scaled histories."""
-        from predicta.features import rolling
+        from headroom.features import rolling
 
         rows = [np.hstack([h[-1], *(a[-1] for a in rolling(h, self.model.window))]) for h in z]
         x = np.array(rows)
@@ -123,8 +123,8 @@ def action(low: float) -> str:
 
 def export() -> None:
     """Fit the winning FD001 model on every training unit and save it with a demo fleet."""
-    from predicta import experiments as ex
-    from predicta.data import load_test, load_train
+    from headroom import experiments as ex
+    from headroom.data import load_test, load_train
 
     family = ex.winner()
     if family in ("lstm", "mean_life"):

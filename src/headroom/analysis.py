@@ -9,8 +9,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from predicta import CAP
-from predicta.experiments import INTERIM, NAMES, RESULTS, calibrate, tuned, winner
+from headroom import CAP
+from headroom.experiments import INTERIM, NAMES, RESULTS, calibrate, tuned, winner
 
 BLUE, ORANGE, INK, MUTED, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e3e3e3"
 BANDS = [(0, 25), (25, 50), (50, 75), (75, 100), (100, CAP + 1)]
@@ -135,7 +135,7 @@ def charts(m: dict, best: str) -> None:
 
     path = INTERIM / "metropt_distance.pkl"
     if path.exists():
-        from predicta.compressor import FAILURES
+        from headroom.compressor import FAILURES
 
         dist = pd.read_pickle(path)
         fig, axes = plt.subplots(2, 1, figsize=(9, 5.2), sharex=True, layout="constrained")
@@ -206,7 +206,7 @@ def write_report() -> None:
     age = m["FD001_without_age"]
     out = [
         "# Results", "",
-        ("Written by `predicta report` from `metrics.json`. RMSE is the typical error in cycles. "
+        ("Written by `headroom report` from `metrics.json`. RMSE is the typical error in cycles. "
         "Lower is better for RMSE and score. Unless stated, lives are limited to 125 cycles."), "",
         "## Final test (NASA's own test units, scored once)", "",
         verdict(t["FD001"]["lstm_minus_boosting"], "FD001"), "",

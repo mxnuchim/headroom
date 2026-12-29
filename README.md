@@ -1,12 +1,12 @@
 <div align="center">
 
-# Predicta
+# Headroom
 
-**Which machines need the next shutdown?**
+**Know how long you've got before the next shutdown.**
 
-Predicta estimates how long a machine has left before it fails, says how wrong that could be,<br>and tells a maintenance planner which units to book.
+Headroom shows maintenance planners how much life each machine has left, how sure that is,<br>and which units to book into the next shutdown.
 
-[![tests](https://github.com/mxnuchim/predicta-remaining-useful-life-predictor/actions/workflows/tests.yml/badge.svg)](https://github.com/mxnuchim/predicta-remaining-useful-life-predictor/actions/workflows/tests.yml)
+[![tests](https://github.com/mxnuchim/headroom/actions/workflows/tests.yml/badge.svg)](https://github.com/mxnuchim/headroom/actions/workflows/tests.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-257de0)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-12312f)](LICENSE)
 
@@ -86,7 +86,7 @@ Open http://localhost:8000. The model and demonstration fleet are included, so t
 With [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv run uvicorn predicta.api:app
+uv run uvicorn headroom.api:app
 ```
 
 Run the tests:
@@ -101,7 +101,7 @@ Ask for an estimate while the service is running:
 curl -s localhost:8000/predict -H 'content-type: application/json' -d @docs/example_request.json
 ```
 
-To rebuild the results, get the data using [data/README.md](data/README.md), then follow the numbered steps in `uv run --group train predicta --help`.
+To rebuild the results, get the data using [data/README.md](data/README.md), then follow the numbered steps in `uv run --group train headroom --help`.
 
 ## Find your way around
 

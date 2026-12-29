@@ -5,9 +5,9 @@ import pandas as pd
 import torch
 from torch import nn
 
-from predicta import CAP, SEED, WINDOW
-from predicta.data import cap_rul
-from predicta.features import SensorScaler
+from headroom import CAP, SEED, WINDOW
+from headroom.data import cap_rul
+from headroom.features import SensorScaler
 
 
 def windows(z: np.ndarray, unit: np.ndarray, rows: np.ndarray, size: int = WINDOW):

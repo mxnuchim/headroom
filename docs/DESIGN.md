@@ -67,7 +67,7 @@ The likely range is conformal: it takes the errors made on unseen units and adds
 
 | Path | Holds |
 |---|---|
-| `src/predicta/` | Loading, features, split, models, ranges, cost rules, service and dashboard |
+| `src/headroom/` | Loading, features, split, models, ranges, cost rules, service and dashboard |
 | `tests/` | Checks that run on small synthetic files, so they need no download |
 | `results/` | Every number and chart, written by the code |
 | `artifacts/` | The chosen model and the demonstration fleet |

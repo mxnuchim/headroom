@@ -1,4 +1,4 @@
-# LEARNINGS.md: predicta
+# LEARNINGS.md: Headroom (formerly Predicta)
 
 Append only.
 
@@ -24,3 +24,7 @@ Append only.
 ## 2026-12-29 19:16 WAT
 
 - **GitHub puts zoom buttons over the bottom right of Mermaid diagrams.** They hid the last box, so the README uses an SVG instead.
+
+## 2026-12-29 19:30 WAT
+
+- **Renaming the package breaks the saved model.** The model file stores the package name, so run `headroom export` after a rename and compare estimates before and after.

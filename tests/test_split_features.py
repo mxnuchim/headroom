@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 
 from conftest import make_engines
-from predicta.features import SensorScaler, build_features, rolling
-from predicta.split import check_points, unit_folds
+from headroom.features import SensorScaler, build_features, rolling
+from headroom.split import check_points, unit_folds
 
 
 def test_no_unit_is_in_both_sets_and_all_are_validated_once():

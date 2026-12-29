@@ -11,9 +11,9 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from predicta import CAP, policy
-from predicta.data import SENSORS, SETTINGS
-from predicta.serving import ARTIFACTS, SENSOR_NAMES, Service
+from headroom import CAP, policy
+from headroom.data import SENSORS, SETTINGS
+from headroom.serving import ARTIFACTS, SENSOR_NAMES, Service
 
 STATIC = Path(__file__).parent / "static"
 MAX_BYTES, MAX_ROWS, MIN_ROWS = 1_000_000, 500, 5
@@ -74,7 +74,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="predicta", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="headroom", version="0.1.0", lifespan=lifespan)
 
 
 @app.middleware("http")

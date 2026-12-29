@@ -7,9 +7,9 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from predicta import CAP, SEED, WINDOW
-from predicta.data import cap_rul
-from predicta.features import SensorScaler, build_features
+from headroom import CAP, SEED, WINDOW
+from headroom.data import cap_rul
+from headroom.features import SensorScaler, build_features
 
 
 class MeanLife:

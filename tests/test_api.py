@@ -5,12 +5,12 @@ import copy
 import pytest
 from fastapi.testclient import TestClient
 
-from predicta.serving import ARTIFACTS, ArtifactError, Service, action
+from headroom.serving import ARTIFACTS, ArtifactError, Service, action
 
 if not (ARTIFACTS / "model.joblib").exists():
-    pytest.skip("no saved model yet: run `predicta export`", allow_module_level=True)
+    pytest.skip("no saved model yet: run `headroom export`", allow_module_level=True)
 
-from predicta.api import app
+from headroom.api import app
 
 
 @pytest.fixture(scope="module")
@@ -119,7 +119,7 @@ def test_action_follows_the_low_end():
 
 
 def test_missing_model_gives_a_clear_error(tmp_path):
-    with pytest.raises(ArtifactError, match="predicta export"):
+    with pytest.raises(ArtifactError, match="headroom export"):
         Service(tmp_path)
 
 

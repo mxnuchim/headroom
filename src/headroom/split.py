@@ -5,7 +5,7 @@ from collections.abc import Iterable, Iterator
 import numpy as np
 import pandas as pd
 
-from predicta import SEED
+from headroom import SEED
 
 
 def unit_folds(units: Iterable[int], k: int = 5, seed: int = SEED) -> Iterator[tuple[set, set]]:

@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from predicta.compressor import ANALOGUE, DIGITAL, alarms, distance, hourly, judge
+from headroom.compressor import ANALOGUE, DIGITAL, alarms, distance, hourly, judge
 
 
 def make_csv(path, days=40, fault_from=35):
@@ -27,7 +27,7 @@ def test_leak_raises_the_distance_above_the_alarm_level(tmp_path):
 
 
 def hourly_all(path):
-    import predicta.compressor as c
+    import headroom.compressor as c
 
     # The synthetic file has 30 readings an hour, fewer than the real file.
     out = pd.read_csv(path, parse_dates=["timestamp"])

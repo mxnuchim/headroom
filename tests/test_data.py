@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from predicta.data import COLUMNS, DataError, cap_rul, load_test, load_train
+from headroom.data import COLUMNS, DataError, cap_rul, load_test, load_train
 
 RAW = Path(__file__).parents[1] / "data/raw"
 

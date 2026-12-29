@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from predicta import CAP
+from headroom import CAP
 
 
 class Ranges:

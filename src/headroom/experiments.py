@@ -6,12 +6,12 @@ from pathlib import Path
 
 import numpy as np
 
-from predicta import CAP, policy
-from predicta.data import load_test, load_train
-from predicta.intervals import Ranges
-from predicta.metrics import bootstrap, rmse, summary
-from predicta.models import MeanLife, boosting, ridge
-from predicta.split import check_points, unit_folds
+from headroom import CAP, policy
+from headroom.data import load_test, load_train
+from headroom.intervals import Ranges
+from headroom.metrics import bootstrap, rmse, summary
+from headroom.models import MeanLife, boosting, ridge
+from headroom.split import check_points, unit_folds
 
 RAW, INTERIM, RESULTS = Path("data/raw"), Path("data/interim"), Path("results")
 NAMES = {
@@ -32,7 +32,7 @@ def make(family: str, **params):
     if family == "mean_life":
         return MeanLife()
     if family == "lstm":
-        from predicta.lstm import LstmModel  # PyTorch is only needed for training
+        from headroom.lstm import LstmModel  # PyTorch is only needed for training
 
         return LstmModel(**params)
     return {"ridge": ridge, "boosting": boosting}[family](**params)

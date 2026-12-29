@@ -1,6 +1,6 @@
 # Results
 
-Written by `predicta report` from `metrics.json`. RMSE is the typical error in cycles. Lower is better for RMSE and score. Unless stated, lives are limited to 125 cycles.
+Written by `headroom report` from `metrics.json`. RMSE is the typical error in cycles. Lower is better for RMSE and score. Unless stated, lives are limited to 125 cycles.
 
 ## Final test (NASA's own test units, scored once)
 

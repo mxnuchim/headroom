@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
 
-from predicta import SEED, WINDOW
-from predicta.data import SENSORS, SETTINGS
+from headroom import SEED, WINDOW
+from headroom.data import SENSORS, SETTINGS
 
 
 class SensorScaler:

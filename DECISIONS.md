@@ -1,4 +1,4 @@
-# DECISIONS.md: predicta
+# DECISIONS.md: Headroom (formerly Predicta)
 
 Append only. Each entry gives the choice, the reason and what was rejected. If a decision changes, add a new entry that names the old one.
 
@@ -65,3 +65,7 @@ First result under D-024: an alarm was active before all four failures, but it w
 ## 2026-12-29 19:24 WAT: hosting comparison corrected
 
 - **D-032 Vercel is also an option; host not final.** D-030 left Vercel out. Its documentation says it runs FastAPI directly, without Docker, up to 500 MB for Python. The service measures 387 MB installed on Linux, so it should fit. Not tried yet. The owner chooses between Vercel and Render.
+
+## 2026-12-29 19:30 WAT: product name
+
+- **D-033 The product is called Headroom.** It names what the planner wants to know: how much life is left before they must act. "Predicta" was generic and close to an existing company, Predicta4. A quick web search found no maintenance product called Headroom; no trademark or domain check was made. Earlier log entries keep the old name.

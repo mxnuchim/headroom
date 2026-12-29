@@ -15,4 +15,4 @@ USER app
 ENV PATH=/app/.venv/bin:$PATH PORT=8000 PYTHONUNBUFFERED=1
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=4s --start-period=20s CMD ["python", "-c", "import os,urllib.request as r; r.urlopen(f'http://127.0.0.1:{os.environ[\"PORT\"]}/health', timeout=3)"]
-CMD ["sh", "-c", "exec uvicorn predicta.api:app --host 0.0.0.0 --port $PORT"]
+CMD ["sh", "-c", "exec uvicorn headroom.api:app --host 0.0.0.0 --port $PORT"]

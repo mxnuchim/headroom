@@ -1,11 +1,11 @@
-"""Command line: predicta <step>. Run the steps in the order listed by --help."""
+"""Command line: headroom <step>. Run the steps in the order listed by --help."""
 
 import argparse
 import json
 
 
 def main(argv=None) -> None:
-    p = argparse.ArgumentParser(prog="predicta", description=__doc__)
+    p = argparse.ArgumentParser(prog="headroom", description=__doc__)
     sub = p.add_subparsers(dest="step", required=True)
     sub.add_parser("baselines", help="1. average life and linear regression, FD001 validation")
     t = sub.add_parser("tune", help="2. choose settings for one model on FD001 validation units")
@@ -26,19 +26,19 @@ def main(argv=None) -> None:
     a = p.parse_args(argv)
 
     if a.step == "report":
-        from predicta.analysis import write_report
+        from headroom.analysis import write_report
 
         return write_report()
     if a.step == "export":
-        from predicta.serving import export
+        from headroom.serving import export
 
         return export()
     if a.step == "compressor":
-        from predicta.compressor import run
+        from headroom.compressor import run
 
         return print(json.dumps(run(a.csv), indent=2))
 
-    from predicta import experiments as ex
+    from headroom import experiments as ex
 
     if a.step == "tune":
         ex.tune(a.family)

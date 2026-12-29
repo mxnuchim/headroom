@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from predicta.data import COLUMNS, add_rul
+from headroom.data import COLUMNS, add_rul
 
 CONDITIONS = np.array([[0, 0.0, 100], [10, 0.25, 100], [20, 0.7, 100],
                        [25, 0.62, 60], [35, 0.84, 100], [42, 0.84, 100]])  # fmt: skip
