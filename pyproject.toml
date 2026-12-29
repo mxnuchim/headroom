@@ -12,6 +12,7 @@ dependencies = ["numpy", "pandas", "scikit-learn", "joblib", "fastapi", "uvicorn
 [dependency-groups]
 dev = ["pytest", "httpx", "ruff"]
 train = ["torch", "matplotlib"]
+ui = ["playwright"]
 
 [project.scripts]
 headroom = "headroom.cli:main"
@@ -36,6 +37,7 @@ torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["browser: opens the pages in a real browser (needs the ui group)"]
 
 [tool.ruff]
 line-length = 110

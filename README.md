@@ -14,11 +14,26 @@ Headroom shows maintenance planners how much life each machine has left, how sur
 
 </div>
 
-[![Dashboard: fleet ranked by risk on the left, one unit's estimate, likely range and sensor trends on the right](docs/images/dashboard.png)](https://headroom-flame.vercel.app)
+[![Fleet overview: units to book, plan or keep running, and every unit's likely range against the notice a job needs](docs/images/dashboard.png)](https://headroom-flame.vercel.app)
 
 ## The problem
 
 An offshore compressor can only be worked on in a planned shutdown, and parts and crew need notice. Book too late and it fails in service. Book too early and you throw away good life. The two mistakes don't cost the same, so a single best guess isn't enough. The planner needs to know how wrong it could be.
+
+## The product
+
+| Screen | What a planner does there |
+|---|---|
+| **Overview** | Sees how many units to book, plan or keep running, and what changed |
+| **Fleet** | Searches, filters and sorts every unit, and downloads the list |
+| **Unit** | Reads one unit's estimate, likely range, history and the readings behind it |
+| **Planner** | Tests a longer notice or a wider gap between shutdowns |
+| **Check a unit** | Sends in a file of readings and gets an estimate; nothing is stored |
+| **Evidence** | Sees how accurate it was, what it would cost, and where it was weak |
+
+[![Shutdown planner: with 45 cycles of notice instead of 20, 51 units need booking](docs/images/planner.png)](https://headroom-flame.vercel.app/app/planner?notice=45&gap=14)
+
+It is plain HTML, CSS and JavaScript served by FastAPI, so there is one thing to deploy and no build step.
 
 ## The approach
 
@@ -95,7 +110,10 @@ Run the tests:
 
 ```bash
 uv run --group train pytest
+node --test tests/rules.test.mjs
 ```
+
+The browser tests are skipped unless you add `--group ui` and run `playwright install chromium`.
 
 Ask for an estimate while the service is running:
 

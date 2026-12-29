@@ -1,0 +1,44 @@
+/* Headroom design tokens. Every colour, size and duration in the interface comes from here. */
+@font-face {
+  font-family: "Archivo"; src: url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+}
+:root {
+  color-scheme: light;
+  /* Surfaces and ink */
+  --page: #f3f5f4; --surface: #ffffff; --sunken: #e9eeec; --line: #dbe2e0; --line-strong: #7f908c;
+  --ink: #10201e; --ink-2: #4d5c59;
+  /* Brand: petrol for structure, mint only on petrol */
+  --petrol: #0f2b29; --petrol-2: #1a3c39; --petrol-line: #2f524e; --mint: #b8f0d8; --on-petrol: #ffffff; --on-petrol-2: #b5c9c5;
+  --action: #0f2b29; --action-hover: #1f4a46; --on-action: #ffffff; --link: #0b5c55;
+  /* Status. Blue is normal and is also the colour of estimates; amber and red ask for attention. */
+  --book: #c8323a; --plan: #cc8400; --run: #2a7fb8;
+  --book-soft: #fbe9ea; --plan-soft: #fdf1da; --run-soft: #e4f0f8;
+  --estimate: #2a7fb8; --actual: #10201e;
+  --focus: #1f6fd0;
+  /* Type: one family, wider for headings */
+  --font: "Archivo", "Segoe UI", system-ui, sans-serif; --wide: 112%;
+  --t-xs: 13px; --t-sm: 14px; --t-md: 16px; --t-lg: 18px; --t-xl: 22px; --t-2xl: 30px; --t-num: 40px;
+  /* Space, shape, depth */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
+  --r-control: 6px; --r-panel: 10px;
+  --lift: 0 1px 2px rgb(15 43 41 / 8%), 0 6px 18px rgb(15 43 41 / 8%);
+  --overlay: 0 2px 6px rgb(15 43 41 / 12%), 0 18px 48px rgb(15 43 41 / 20%);
+  /* Motion */
+  --fast: 140ms; --base: 220ms; --draw: 700ms; --ease: cubic-bezier(.2, .7, .2, 1);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d1615; --surface: #15211f; --sunken: #1d2c29; --line: #2a3a37; --line-strong: #6f837f;
+  --ink: #eef4f2; --ink-2: #a5b5b1;
+  --petrol: #0a1f1d; --petrol-2: #16322f; --petrol-line: #27443f;
+  --action: #b8f0d8; --action-hover: #d4f8e8; --on-action: #0f2b29; --link: #8fdcc0;
+  --book: #e0525c; --plan: #c5921d; --run: #3f93d0;
+  --book-soft: #3a2023; --plan-soft: #35290f; --run-soft: #15304a;
+  --estimate: #3f93d0; --actual: #eef4f2;
+  --focus: #7ab8ff;
+  --lift: 0 1px 2px rgb(0 0 0 / 40%); --overlay: 0 18px 48px rgb(0 0 0 / 55%);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --fast: 0ms; --base: 0ms; --draw: 0ms; }
+}

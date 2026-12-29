@@ -32,3 +32,11 @@ Append only.
 ## 2026-12-29 19:53 WAT
 
 - **Vercel ran the project with only a root `app.py`.** It installed from `uv.lock` and deployed in 33 seconds. It asks for a passkey before a first deployment, so the owner must be present.
+
+## 2026-12-29 21:07 WAT
+
+- **A layout class called `plan` broke every "Plan ahead" label.** Status names are reserved as class names; the planner grid is now `whatif`.
+- **`max-height` on a bar chart hides real differences.** Bars of 19 and 20 drew the same. Set heights from the data in pixels.
+- **Another project's job can slow service start-up past a minute on this Mac.** Browser tests accept `HEADROOM_URL` to use a running service, and `HEADROOM_CHROME` to use an installed browser.
+- **zsh does not split a command kept in a variable.** Write the command out or use a function.
+- **`uv add --group ui` still reinstalls the project.** Use `uv run --no-sync` afterwards to keep the training packages.

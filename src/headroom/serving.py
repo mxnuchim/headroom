@@ -143,3 +143,12 @@ def export() -> None:
     keep = ["unit", "cycle", *SETTINGS, *SENSORS]
     test[keep].to_csv(ARTIFACTS / "demo_fleet.csv.gz", index=False,
                       compression={"method": "gzip", "mtime": 0})  # fmt: skip
+    write_briefing()
+
+
+def write_briefing() -> None:
+    """Save the slower facts the interface shows, from the model and results already on disk."""
+    from headroom import briefing
+
+    fleet = pd.read_csv(ARTIFACTS / "demo_fleet.csv.gz")
+    briefing.write(Service(ARTIFACTS), fleet, action, ARTIFACTS)

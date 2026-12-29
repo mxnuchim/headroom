@@ -31,3 +31,16 @@ Append only.
 - **Name.** "Headroom", capital H, no logo mark. Command line is `headroom <step>`.
 - **Tagline.** "Know how long you've got before the next shutdown." The sharing image shortens it to "Know how long you've got."
 - **Unchanged.** Colours, type, layout and the wording rules above.
+
+## 2026-12-29 21:07 WAT: product interface (replaces the single dashboard above)
+
+- **Idea.** The headroom chart: every unit as a likely range, shortest first, against a dashed line for the notice a job needs. Used on the introduction, Overview and Planner.
+- **Tokens.** All in `static/css/tokens.css`. Petrol #0f2b29 for structure, mint #b8f0d8 only on petrol, blue for estimates.
+- **Status colours.** Book red #c8323a, plan amber #cc8400, run blue #2a7fb8 (dark: #e0525c, #c5921d, #3f93d0). Blue replaced green because red and green looked alike to colour-blind readers. Always with a shape and words.
+- **Type.** Archivo variable, self-hosted (OFL). Width 112% for headings and large numbers. Body 16 px, smallest text 12 px (phone menu only).
+- **Shape.** Corners 6 px on controls, 10 px on panels. Shadows only on hover and overlays. Targets at least 44 px.
+- **Motion.** 140 ms feedback, 220 ms changes, 700 ms chart entrance. All off under reduced motion.
+- **Layout.** 232 px menu; labelled 96 px rail from 761 to 1100 px; bottom menu on phones, where table rows become cards.
+- **Charts.** Mouse, touch and arrow keys all read values. On touch, the first tap names a unit and the second opens it. Units and time frame are stated in each panel's note.
+- **Words.** Same rules as before, checked by a test over every page and script.
+- **Class names.** `book`, `plan` and `run` are status names only. Do not use them for layout.

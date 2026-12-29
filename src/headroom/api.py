@@ -1,11 +1,12 @@
-"""The web service: one prediction endpoint, a health check and the planner's dashboard."""
+"""The web service: one prediction endpoint, a health check, an introduction page and the planner's app."""
 
+import json
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi import Path as UrlPath
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -17,6 +18,8 @@ from headroom.serving import ARTIFACTS, SENSOR_NAMES, Service
 
 STATIC = Path(__file__).parent / "static"
 MAX_BYTES, MAX_ROWS, MIN_ROWS = 1_000_000, 500, 5
+# Nothing here changes between deployments, so a shared cache may keep it; browsers still check back.
+SHARED = "public, max-age=0, s-maxage=86400, must-revalidate"
 Number = Annotated[float, Field(allow_inf_nan=False, ge=-1e6, le=1e6)]
 
 
@@ -58,19 +61,23 @@ class Prediction(BaseModel):
     warnings: list[str]
 
 
-def load_fleet(service: Service, path: Path) -> dict[int, dict]:
+def load_fleet(service: Service, path: Path, changes: dict | None = None) -> dict[int, dict]:
     fleet = pd.read_csv(path)
+    changes = changes or {}
     out = {}
     for unit, df in fleet.groupby("unit"):
         df = df.reset_index(drop=True)
-        out[int(unit)] = {"df": df, "now": service.assess(df)}
+        change = changes.get(str(unit), {"since": None, "was": None})
+        out[int(unit)] = {"df": df, "now": service.assess(df), "change": change}
     return out
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.service = Service(ARTIFACTS)
-    app.state.fleet = load_fleet(app.state.service, ARTIFACTS / "demo_fleet.csv.gz")
+    briefing = json.loads((ARTIFACTS / "briefing.json").read_text())
+    app.state.evidence = briefing["evidence"]
+    app.state.fleet = load_fleet(app.state.service, ARTIFACTS / "demo_fleet.csv.gz", briefing["changes"])
     yield
 
 
@@ -90,6 +97,10 @@ async def limits_and_headers(request: Request, call_next):
     response.headers["Referrer-Policy"] = "no-referrer"
     if not request.url.path.startswith(("/docs", "/openapi")):
         response.headers["Content-Security-Policy"] = "default-src 'self'; style-src 'self'"
+    if request.url.path.startswith("/static/fonts/"):
+        response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    elif request.method == "GET" and request.url.path != "/health" and response.status_code == 200:
+        response.headers["Cache-Control"] = SHARED
     return response
 
 
@@ -117,6 +128,7 @@ def predict(body: PredictRequest, request: Request) -> Prediction:
 def fleet(request: Request) -> dict:
     units = [
         {"unit": u, "cycle": int(f["df"]["cycle"].iloc[-1]),
+         "main": next((c["name"] for c in f["now"]["contributors"]), None), **f["change"],
          **{k: f["now"][k] for k in ("rul", "low", "high", "at_limit", "action")}}
         for u, f in request.app.state.fleet.items()
     ]  # fmt: skip
@@ -136,12 +148,44 @@ def unit_detail(unit: Annotated[int, UrlPath(ge=1)], request: Request) -> dict:
         {"sensor": s, "name": SENSOR_NAMES[s][0], "unit": SENSOR_NAMES[s][1], "values": df[s].tolist()}
         for s in (top + rest)[:4]
     ]
-    return {"unit": unit, "now": item["now"], "history": service.history(df), "sensors": sensors}
+    return {"unit": unit, "now": item["now"], "change": item["change"], "history": service.history(df),
+            "sensors": sensors}  # fmt: skip
+
+
+@app.get("/api/units/{unit}/readings.csv")
+def unit_readings(unit: Annotated[int, UrlPath(ge=1)], request: Request) -> Response:
+    """One unit's readings in the layout the "Check a unit" page accepts."""
+    item = request.app.state.fleet.get(unit)
+    if item is None:
+        raise HTTPException(404, f"There is no unit {unit}.")
+    text = item["df"][["cycle", *request.app.state.service.sensors]].to_csv(index=False)
+    name = f'attachment; filename="headroom-unit-{unit}-readings.csv"'
+    return Response(text, media_type="text/csv", headers={"Content-Disposition": name})
+
+
+@app.get("/api/sensors")
+def sensor_names(request: Request) -> dict:
+    """The readings an estimate needs, with their plain names and units."""
+    return {"sensors": [{"sensor": s, "name": SENSOR_NAMES[s][0], "unit": SENSOR_NAMES[s][1]}
+                        for s in request.app.state.service.sensors],
+            "min_rows": MIN_ROWS, "max_rows": MAX_ROWS}  # fmt: skip
+
+
+@app.get("/api/evidence")
+def evidence(request: Request) -> dict:
+    return request.app.state.evidence
 
 
 @app.get("/", include_in_schema=False)
-def home() -> FileResponse:
+def introduction() -> FileResponse:
     return FileResponse(STATIC / "index.html")
+
+
+@app.get("/app", include_in_schema=False)
+@app.get("/app/{page:path}", include_in_schema=False)
+def application(page: str = "") -> FileResponse:
+    """Every screen of the app is one page; its own code reads the address."""
+    return FileResponse(STATIC / "app.html")
 
 
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

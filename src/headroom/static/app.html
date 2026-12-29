@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headroom</title>
+<meta name="description" content="Which units need a place in the next shutdown, and how sure that is.">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/static/js/theme.js"></script>
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="modulepreload" href="/static/js/dom.js">
+<link rel="modulepreload" href="/static/js/rules.js">
+<link rel="modulepreload" href="/static/js/format.js">
+<link rel="modulepreload" href="/static/js/charts.js">
+<link rel="modulepreload" href="/static/js/ui.js">
+<link rel="modulepreload" href="/static/js/data.js">
+<link rel="modulepreload" href="/static/js/views/overview.js">
+<link rel="modulepreload" href="/static/js/views/fleet.js">
+<link rel="modulepreload" href="/static/js/views/unit.js">
+<link rel="modulepreload" href="/static/js/views/planner.js">
+<link rel="modulepreload" href="/static/js/views/check.js">
+<link rel="modulepreload" href="/static/js/views/evidence.js">
+<script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<div class="shell" id="shell">
+  <aside class="side">
+    <a class="brand" href="/" title="About Headroom"><img src="/static/icon.svg" alt="" width="32" height="32"><span>Headroom</span></a>
+    <nav id="nav" aria-label="Main"></nav>
+    <button type="button" class="fold" id="fold" aria-expanded="true"></button>
+  </aside>
+  <div class="body">
+    <header class="topbar">
+      <nav id="crumbs" aria-label="Breadcrumb"></nav>
+      <form id="find" role="search"><label class="sr" for="find-unit">Go to a unit by number</label><input id="find-unit" inputmode="numeric" autocomplete="off" placeholder="Go to unit, e.g. 40"><button type="submit" aria-label="Go to unit"></button></form>
+      <button type="button" class="tool" id="bell" popovertarget="changes"></button>
+      <button type="button" class="tool" id="theme"></button>
+      <div id="changes" popover aria-label="Recent status changes"></div>
+    </header>
+    <section class="demo" aria-label="About this data"><b>Demonstration.</b> Simulated engine data, not field measurements. <a href="/app/evidence">How far to trust it</a></section>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="demo">Headroom needs JavaScript to draw its charts. The code and results are at github.com/mxnuchim/headroom.</p></noscript>
+</body>
+</html>

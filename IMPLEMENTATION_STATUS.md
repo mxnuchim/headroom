@@ -1,6 +1,6 @@
 # IMPLEMENTATION_STATUS.md: headroom
 
-Updated 2026-12-29 19:53 WAT.
+Updated 2026-12-29 21:07 WAT.
 
 | Stage | Status | Evidence |
 |---|---|---|
@@ -9,6 +9,7 @@ Updated 2026-12-29 19:53 WAT.
 | Ranges, error analysis, FD002, cost simulation | Done | `results/RESULTS.md` |
 | Final test, run once | Done | `results/final_test.lock.json` |
 | Service, dashboard, Docker | Done | `tests/test_api.py`, container checked locally |
+| Introduction page and app: six screens, light and dark, phone to desktop | Done | `tests/test_browser.py`, `tests/rules.test.mjs` |
 | Real compressor stage | Done, weak result reported | `results/compressor.json` |
 | README, design, choices, logs | Done | `tests/test_readme.py` |
 | Tests on GitHub | Done | Tests and Docker check pass on every push |

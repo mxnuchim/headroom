@@ -3,27 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Headroom: which units need the next shutdown?</title>
-<meta name="description" content="Which units need a place in the next shutdown, and how sure we are.">
+<title>Headroom: know how long you've got before the next shutdown</title>
+<meta name="description" content="Headroom shows maintenance planners how much life each machine has left, how sure that is, and which units to book into the next shutdown.">
+<meta property="og:title" content="Headroom">
+<meta property="og:description" content="Know how long you've got before the next shutdown.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://headroom-flame.vercel.app/">
+<meta property="og:image" content="https://headroom-flame.vercel.app/static/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/static/app.css">
-<script src="/static/app.js" defer></script>
+<link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/static/js/theme.js"></script>
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/site.css">
+<link rel="modulepreload" href="/static/js/dom.js">
+<link rel="modulepreload" href="/static/js/rules.js">
+<link rel="modulepreload" href="/static/js/format.js">
+<link rel="modulepreload" href="/static/js/charts.js">
+<script type="module" src="/static/js/landing.js"></script>
 </head>
-<body>
-<header>
-  <p class="brand">Headroom</p>
-  <p class="notice">Demonstration only. Simulated engine data, not for real maintenance decisions.</p>
-</header>
-<main>
-  <section class="fleet" aria-labelledby="fleet-title">
-    <h1 id="fleet-title">Which units need the next shutdown?</h1>
-    <p class="lead" id="lead">Loading the fleet…</p>
-    <div class="filters" id="filters" role="group" aria-label="Show units by action"></div>
-    <div class="scale" aria-hidden="true" id="scale"></div>
-    <ol id="rows"></ol>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+  <header class="wrap bar">
+    <a class="brand" href="/"><img src="/static/icon.svg" alt="" width="32" height="32">Headroom</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#limits">Limits</a>
+      <a class="btn mint" href="/app">Open the demo</a>
+    </nav>
+  </header>
+</div>
+<main id="main">
+<div class="top">
+  <section class="wrap hero">
+    <h1>Know how long you've got before the next shutdown.</h1>
+    <p class="lead">Headroom estimates how much life each machine has left, shows how sure that is, and tells your planners which ones to book now.</p>
+    <p class="acts"><a class="btn mint big" href="/app">Explore the demo fleet</a><a class="btn ghost big" href="/app/check">Check your own readings</a></p>
   </section>
-  <section class="unit" id="unit" aria-live="polite" aria-labelledby="unit-title" tabindex="-1"></section>
+  <section class="wrap fleetline" aria-labelledby="fl">
+    <div class="flhead">
+      <h2 id="fl">100 units, shortest life first</h2>
+      <p id="flsum">Each bar is one unit's likely range of cycles left.</p>
+    </div>
+    <div id="hero-chart"></div>
+    <p class="flnote">Simulated engine data from NASA, not field measurements. One cycle is one run of the machine. Select a bar to open that unit.</p>
+  </section>
+</div>
+
+  <section class="wrap split rise" id="how">
+    <div>
+      <h2>The best guess can book you too late</h2>
+      <p>Parts, crew and a shutdown slot can take up to 34 cycles to line up. This unit's best guess is 37, so waiting looks safe. Its likely range starts at 27, so it isn't.</p>
+      <p>Headroom plans on the low end of the range. NASA's records show this unit really had 28 cycles left.</p>
+    </div>
+    <div class="case" id="case">
+      <div class="seg" role="group" aria-label="Plan on">
+        <button type="button" data-by="guess" aria-pressed="false">Best guess</button>
+        <button type="button" data-by="low" aria-pressed="true">Low end of range</button>
+      </div>
+      <div class="ruler" aria-hidden="true">
+        <span class="rspan"></span><span class="rneed"><i>Notice needed: 34</i></span><span class="rtruth"><i>Really had 28</i></span><span class="rpick"></span>
+      </div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+      <a href="/app/units/40">See unit 40 in the demo</a>
+    </div>
+  </section>
+
+  <section class="wrap rise">
+    <div class="shot"><img src="/static/img/overview.webp" width="1440" height="900" loading="lazy" alt="The fleet overview: how many units to book, plan or keep running, every unit's likely range, and recent changes"></div>
+    <ul class="three">
+      <li><h3>See what needs a slot</h3><p>Every unit is ranked by the shortest life it is likely to have, with one clear action each.</p><a href="/app/fleet">Open the fleet</a></li>
+      <li><h3>Test your shutdown plan</h3><p>Change the notice a job needs or the gap between shutdowns, and watch which units run out of time.</p><a href="/app/planner">Open the planner</a></li>
+      <li><h3>Know what is behind a number</h3><p>Each estimate names the readings that moved it, so an inspector knows where to look first.</p><a href="/app/units/34">Open a unit</a></li>
+    </ul>
+  </section>
+
+  <section class="band" id="results">
+    <div class="wrap rise">
+      <h2>What it was worth on 100 simulated engines</h2>
+      <div class="rules" id="rules">
+        <div><p class="n" data-rule="low_end">0</p><p>failed when planned on the low end of the range</p></div>
+        <div><p class="n" data-rule="middle">17</p><p>failed when planned on the best guess</p></div>
+        <div><p class="n" data-rule="saving">30%</p><p>lower cost than the best fixed replacement age, if a failure costs ten planned jobs</p></div>
+      </div>
+      <p class="more">Costs are illustrative, not industry figures. <a href="/app/evidence">See all the results, including the weak ones</a></p>
+    </div>
+  </section>
+
+  <section class="wrap split rise" id="limits">
+    <h2>What it can't tell you yet</h2>
+    <ul class="limits">
+      <li><b>It learned from simulated jet engines.</b> Pumps and compressors in the field fail in other ways, such as seal leaks and fouling. It would need your own failure history first.</li>
+      <li><b>A trial on one real compressor was weak.</b> The planned alarm was on 80% of the time, which is too often to be useful.</li>
+      <li><b>It points to readings, not causes.</b> An engineer still has to make the diagnosis.</li>
+    </ul>
+  </section>
+
+  <section class="wrap end">
+    <h2>See which units need booking</h2>
+    <a class="btn primary big" href="/app">Explore the demo fleet</a>
+  </section>
 </main>
-<div id="tip" role="status" hidden></div>
+<footer class="wrap foot">
+  <p>Headroom is a demonstration. Do not use it for real maintenance decisions.</p>
+  <p><a href="https://github.com/mxnuchim/headroom">Code and full results on GitHub</a></p>
+</footer>
 </body>
 </html>

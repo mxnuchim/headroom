@@ -73,3 +73,12 @@ First result under D-024: an alarm was active before all four failures, but it w
 ## 2026-12-29 19:41 WAT: hosting
 
 - **D-034 Vercel hosts the demo.** Chosen by the owner. It runs FastAPI without Docker, through a small `app.py` at the root. In a clean Linux container with one processor it was ready 2.1 seconds after a cold start, and the installed size was 387 MB of the 500 MB limit. The Render file stays as a fallback.
+
+## 2026-12-29 21:07 WAT: interface overhaul
+
+- **D-035 Keep plain HTML, CSS and JavaScript.** One service to deploy, no build step, and the strict content policy stays. BoardUI (React, Tailwind) and 21st components (React, Tailwind) were reviewed for patterns only: collapsible menu, linked number cards, sortable table. Switch if Headroom gains accounts, saved data or several developers.
+- **D-036 An introduction page at `/`, the app at `/app`.** Every screen has its own address. The existing API addresses and answers are unchanged; new fields and addresses were only added.
+- **D-037 No user accounts, avatars or map.** There is no data behind them. The bell shows real status changes; the only setting is light or dark.
+- **D-038 The planner is a what-if.** It never changes the standard rule used on other screens, and its settings live in the page address.
+- **D-039 Slow facts are saved with the model.** `artifacts/briefing.json` holds status changes and quoted results, so starting the service stays quick. Tests compare it with the model and the result files.
+- **D-040 Show the weak results in the product.** The Evidence screen includes the four engines outside their range and the failed compressor alarm.

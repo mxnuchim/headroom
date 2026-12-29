@@ -1,10 +1,13 @@
 """The service, run against the saved model that ships in artifacts/."""
 
 import copy
+import re
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
+import headroom
 from headroom.serving import ARTIFACTS, ArtifactError, Service, action
 
 if not (ARTIFACTS / "model.joblib").exists():
@@ -123,10 +126,36 @@ def test_missing_model_gives_a_clear_error(tmp_path):
         Service(tmp_path)
 
 
-def test_dashboard_has_no_jargon(client):
+def test_pages_have_no_jargon(client):
     page = client.get("/")
     assert page.status_code == 200 and "Content-Security-Policy" in page.headers
-    text = (page.text + client.get("/static/app.js").text).lower()
-    for word in ("rul", "lstm", "machine learning", "gradient", "conformal", "confidence interval",
-                 "prediction interval", "feature", "algorithm"):  # fmt: skip
-        assert word not in text.replace("u.rul", "").replace("now.rul", ""), word
+    static = Path(headroom.__file__).parent / "static"
+    for file in [*static.glob("*.html"), *static.rglob("*.js")]:
+        text = file.read_text().lower().replace(".rul", "").replace("rul:number", "")
+        for word in ("rul", "lstm", "machine learning", "gradient", "conformal", "confidence interval",
+                     "prediction interval", "feature", "algorithm"):  # fmt: skip
+            assert not re.search(rf"\b{word}\b", text), (file.name, word)
+
+
+def test_every_app_address_serves_the_app(client):
+    for path in ("/app", "/app/", "/app/fleet", "/app/units/40"):
+        r = client.get(path)
+        assert r.status_code == 200 and "/static/js/app.js" in r.text, path
+    assert "/static/js/landing.js" in client.get("/").text
+
+
+def test_only_files_that_never_change_are_kept_for_good(client):
+    assert "immutable" in client.get("/static/fonts/archivo.woff2").headers["cache-control"]
+    assert "max-age=0" in client.get("/api/fleet").headers["cache-control"]
+    assert "cache-control" not in client.get("/health").headers
+
+
+def test_downloaded_readings_can_be_sent_back(client):
+    r = client.get("/api/units/40/readings.csv")
+    head, *rows = [line.split(",") for line in r.text.strip().splitlines()]
+    needed = [s["sensor"] for s in client.get("/api/sensors").json()["sensors"]]
+    assert head == ["cycle", *needed]
+    readings = [{"cycle": int(c), "sensors": dict(zip(needed, map(float, v), strict=True))} for c, *v in rows]
+    sent = client.post("/predict", json={"unit_id": "copy", "readings": readings}).json()
+    assert sent["rul"] == client.get("/api/units/40").json()["now"]["rul"]
+    assert client.get("/api/units/999/readings.csv").status_code == 404

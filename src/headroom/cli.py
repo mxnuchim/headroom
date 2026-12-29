@@ -21,6 +21,7 @@ def main(argv=None) -> None:
     f.add_argument("--override", metavar="REASON", help="run again; the reason is recorded")
     sub.add_parser("report", help="7. write tables, error analysis and charts to results/")
     sub.add_parser("export", help="8. save the chosen model and demo fleet for the service")
+    sub.add_parser("briefing", help="   redo only the facts the interface shows (part of export)")
     c = sub.add_parser("compressor", help="9. early warning on the real MetroPT-3 compressor")
     c.add_argument("--csv", default="data/raw/MetroPT3(AirCompressor).csv")
     a = p.parse_args(argv)
@@ -33,6 +34,10 @@ def main(argv=None) -> None:
         from headroom.serving import export
 
         return export()
+    if a.step == "briefing":
+        from headroom.serving import write_briefing
+
+        return write_briefing()
     if a.step == "compressor":
         from headroom.compressor import run
 
